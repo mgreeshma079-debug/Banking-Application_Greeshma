@@ -1,0 +1,52 @@
+azure openai rate limited (429)
+azure openai rate limited (429)
+azure openai rate limited (429)
+
+### E1 - Prompt design (plain v1 vs structured v2 vs structured+few-shot v3)
+
+| value | n | accuracy | format_compliance | citation_rate | not_found_correct | avg_prompt_tokens | cost_per_1000_usd |
+|---|---|---|---|---|---|---|---|
+| v1 | 12 | 66.7 | 0.0 | 0.0 | 0.0 | 1159.2 | 2.5726 |
+| v2 | 12 | 91.7 | 100.0 | 100.0 | 100.0 | 1487.2 | 3.0893 |
+| v3 | 12 | 83.3 | 100.0 | 100.0 | 100.0 | 1904.2 | 3.4014 |
+azure openai rate limited (429)
+azure openai rate limited (429)
+azure openai rate limited (429)
+azure openai rate limited (429)
+azure openai rate limited (429)
+azure openai rate limited (429)
+
+### E3 - Chunk size (tokens/overlap)
+
+| value | chunks | retrieval_hit_rate | accuracy | citation_rate | avg_prompt_tokens | cost_per_1000_usd |
+|---|---|---|---|---|---|---|
+| 300/40 | 13 | 100.0 | 91.7 | 100.0 | 1723.2 | 3.186 |
+| 600/80 | 8 | 100.0 | 83.3 | 100.0 | 1904.2 | 3.4131 |
+| 1000/150 | 6 | 100.0 | 91.7 | 100.0 | 1896.5 | 3.395 |
+azure openai rate limited (429)
+azure openai rate limited (429)
+azure openai rate limited (429)
+azure openai rate limited (429)
+azure openai rate limited (429)
+azure openai rate limited (429)
+azure openai rate limited (429)
+
+### E4 - Top-k (accuracy vs token cost vs latency)
+
+| value | accuracy | retrieval_hit_rate | avg_prompt_tokens | avg_latency_ms | cost_per_1000_usd |
+|---|---|---|---|---|---|
+| 2 | 91.7 | 100.0 | 1510 | 7968.5 | 2.8961 |
+| 4 | 91.7 | 100.0 | 1904.2 | 8295.0 | 3.4006 |
+| 8 | 91.7 | 100.0 | 1987.7 | 10381.7 | 3.514 |
+azure openai rate limited (429)
+azure openai rate limited (429)
+azure openai rate limited (429)
+
+### E5 - Grounding: RAG vs model only (LLM-as-judge vs source document)
+
+| value | n | total_statements | unsupported_statements | accuracy |
+|---|---|---|---|---|
+| rag | 10 | 28 | 2 | 80.0 |
+| model_only | 10 | 63 | 40 | 30.0 |
+
+Done in 1018s. Results in eval/results/ (summary-20261204-104905.md, experiment_log.csv)

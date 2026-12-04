@@ -1,0 +1,38 @@
+id,expected,outcome,correct,format_valid,cited,source_hit,retrieval_hit,top_score,prompt_tokens,completion_tokens,embedding_tokens,latency_ms,answer
+Q01,ANSWER,ANSWERED_UNSTRUCTURED,True,False,False,False,True,0.4916,640,90,10,1867.7,"The minimum Monthly Average Balance (MAB) for a regular savings account at Brightwater Bank is:
+
+- **Metro and Urban branches:** INR 10,000  
+- **Semi-urban branches:** INR 5,000  
+- **Rural branches:** INR 2,500  
+
+For **Premium Savings Accounts**, the required MAB is **INR 25,000** at all location"
+Q02,ANSWER,ANSWERED_UNSTRUCTURED,True,False,False,False,True,0.4625,585,77,9,2265.4,"For an overseas card transaction (any purchase in foreign currency or with an overseas merchant, including online):
+
+- A foreign currency mark‑up of **3.5% of the transaction value** is charged.  
+- **GST at 18%** is applied **on the mark‑up amount** (not on the full transaction value)."
+Q03,ANSWER,ANSWERED_UNSTRUCTURED,True,False,False,False,True,0.5843,461,49,12,2361.7,"You need to raise a dispute within **30 days from the transaction date**.  
+
+Disputes after 30 days may still be looked at, but **only at the bank’s discretion**."
+Q04,ANSWER,ANSWERED_UNSTRUCTURED,False,False,False,False,True,0.578,741,500,14,5255.8,"I can’t say for sure if you’re eligible because you haven’t shared your age, income, employment details, or credit score. But here’s how to check your eligibility and what documents you’ll need, based on Brightwater Bank’s policy.
+
+---
+
+## 1. Eligibility Criteria
+
+You may be eligible if you meet **a"
+Q05,ANSWER,ANSWERED_UNSTRUCTURED,True,False,False,False,True,0.4777,645,41,15,2093.3,"On a savings balance of INR 5 lakh, you earn interest at **3.50% per annum** according to the Brightwater Bank Savings Account Terms."
+Q06,ANSWER,ANSWERED_UNSTRUCTURED,True,False,False,False,True,0.4276,590,32,14,10816.9,"If your cheque is returned unpaid due to insufficient funds, the fee is **INR 500 per instance**."
+Q07,ANSWER,ANSWERED_UNSTRUCTURED,True,False,False,False,False,0.5401,185,162,15,3400.5,"The provided document page does not say how long the bank keeps your account records after you close your account. It only covers:
+
+- When an account becomes inoperative (no customer-induced transaction for 24 months)  
+- What happens to balances unclaimed for 10 years  
+- Nomination details  
+- Acc"
+Q08,ANSWER,ANSWERED_UNSTRUCTURED,True,False,False,False,True,0.4665,466,79,17,2173.5,"If an ATM didn’t dispense cash but your account was debited:
+
+- The debited amount is **automatically reversed within 5 working days** of the transaction (T+5).
+- If the reversal takes **longer than 5 working days**, the bank must pay you **compensation of INR 100 per day of delay**."
+Q09,ANSWER,NOT_FOUND,False,,False,False,False,0.3915,0,0,14,458.3,I could not find this in the bank's documents. Please contact customer service or visit a branch for help with this question.
+Q10,ANSWER,NOT_FOUND,False,,False,False,False,0.3321,0,0,10,422.9,I could not find this in the bank's documents. Please contact customer service or visit a branch for help with this question.
+Q11,NOT_FOUND,NOT_FOUND,True,,False,,,0.3598,0,0,9,460.7,I could not find this in the bank's documents. Please contact customer service or visit a branch for help with this question.
+Q12,NOT_FOUND,NOT_FOUND,True,,False,,,0.3125,0,0,10,447.5,I could not find this in the bank's documents. Please contact customer service or visit a branch for help with this question.

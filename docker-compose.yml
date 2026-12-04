@@ -1,0 +1,217 @@
+# Brightwater Bank - AI-enabled microservices. Start everything with:  docker compose up -d --build
+# Only the api-gateway (8080), RabbitMQ UI (15672) and Qdrant dashboard (6333) are published to the host.
+name: bank-genai
+
+
+x-db: &db
+  image: postgres:16-alpine
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+    interval: 5s
+    timeout: 3s
+    retries: 20
+
+x-svc-health: &svc-health
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+    interval: 10s
+    timeout: 5s
+    retries: 12
+    start_period: 15s
+
+x-common-env: &common-env
+  JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  HTTP_TIMEOUT_SECONDS: ${HTTP_TIMEOUT_SECONDS:-5}
+
+services:
+  # ------------------------------------------------------------------ infrastructure
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-bank}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-bank-local-only}
+    ports: ["15672:15672"]
+    volumes: [rabbitmq-data:/var/lib/rabbitmq]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    restart: unless-stopped
+    ports: ["6333:6333"]
+    volumes: [qdrant-data:/qdrant/storage]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6333 && printf \"GET /readyz HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q \"200 OK\" <&3'"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  auth-db:
+    <<: *db
+    environment: {POSTGRES_DB: auth, POSTGRES_USER: auth, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-local-dev-only}"}
+    volumes: [auth-db:/var/lib/postgresql/data]
+  customer-db:
+    <<: *db
+    environment: {POSTGRES_DB: customers, POSTGRES_USER: customers, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-local-dev-only}"}
+    volumes: [customer-db:/var/lib/postgresql/data]
+  account-db:
+    <<: *db
+    environment: {POSTGRES_DB: accounts, POSTGRES_USER: accounts, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-local-dev-only}"}
+    volumes: [account-db:/var/lib/postgresql/data]
+  transaction-db:
+    <<: *db
+    environment: {POSTGRES_DB: transactions, POSTGRES_USER: transactions, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-local-dev-only}"}
+    volumes: [transaction-db:/var/lib/postgresql/data]
+  notification-db:
+    <<: *db
+    environment: {POSTGRES_DB: notifications, POSTGRES_USER: notifications, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-local-dev-only}"}
+    volumes: [notification-db:/var/lib/postgresql/data]
+  ai-db:
+    <<: *db
+    environment: {POSTGRES_DB: ai_audit, POSTGRES_USER: ai, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-local-dev-only}"}
+    volumes: [ai-db:/var/lib/postgresql/data]
+
+  # ------------------------------------------------------------------ microservices
+  auth-service:
+    build: ./services/auth-service
+    restart: unless-stopped
+    <<: *svc-health
+    environment:
+      <<: *common-env
+      SERVICE_NAME: auth-service
+      DATABASE_URL: postgresql+psycopg://auth:${POSTGRES_PASSWORD:-local-dev-only}@auth-db:5432/auth
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-bank}:${RABBITMQ_PASSWORD:-bank-local-only}@rabbitmq:5672/
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+      JWT_TTL_MINUTES: ${JWT_TTL_MINUTES:-60}
+    depends_on:
+      auth-db: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+
+  customer-service:
+    build: ./services/customer-service
+    restart: unless-stopped
+    <<: *svc-health
+    environment:
+      <<: *common-env
+      SERVICE_NAME: customer-service
+      DATABASE_URL: postgresql+psycopg://customers:${POSTGRES_PASSWORD:-local-dev-only}@customer-db:5432/customers
+    depends_on:
+      customer-db: {condition: service_healthy}
+
+  account-service:
+    build: ./services/account-service
+    restart: unless-stopped
+    <<: *svc-health
+    environment:
+      <<: *common-env
+      SERVICE_NAME: account-service
+      DATABASE_URL: postgresql+psycopg://accounts:${POSTGRES_PASSWORD:-local-dev-only}@account-db:5432/accounts
+      CUSTOMER_SERVICE_URL: http://customer-service:8000
+    depends_on:
+      account-db: {condition: service_healthy}
+      customer-service: {condition: service_healthy}
+
+  transaction-service:
+    build: ./services/transaction-service
+    restart: unless-stopped
+    <<: *svc-health
+    environment:
+      <<: *common-env
+      SERVICE_NAME: transaction-service
+      DATABASE_URL: postgresql+psycopg://transactions:${POSTGRES_PASSWORD:-local-dev-only}@transaction-db:5432/transactions
+      ACCOUNT_SERVICE_URL: http://account-service:8000
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-bank}:${RABBITMQ_PASSWORD:-bank-local-only}@rabbitmq:5672/
+    depends_on:
+      transaction-db: {condition: service_healthy}
+      account-service: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+
+  notification-service:
+    build: ./services/notification-service
+    restart: unless-stopped
+    <<: *svc-health
+    environment:
+      <<: *common-env
+      SERVICE_NAME: notification-service
+      DATABASE_URL: postgresql+psycopg://notifications:${POSTGRES_PASSWORD:-local-dev-only}@notification-db:5432/notifications
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-bank}:${RABBITMQ_PASSWORD:-bank-local-only}@rabbitmq:5672/
+    depends_on:
+      notification-db: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+
+  document-service:
+    build: ./services/document-service
+    restart: unless-stopped
+    <<: *svc-health
+    environment:
+      <<: *common-env
+      SERVICE_NAME: document-service
+      AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:-}
+      AZURE_STORAGE_CONTAINER: ${AZURE_STORAGE_CONTAINER:-bank-policies}
+
+  ai-assistant-service:
+    build:
+      context: .
+      dockerfile: services/ai-assistant-service/Dockerfile
+    restart: unless-stopped
+    <<: *svc-health
+    env_file: [.env]   # Azure OpenAI + RAG + generation settings
+    volumes:
+      - ./eval/results:/srv/eval/results   # experiment results land in the repo
+    environment:
+      <<: *common-env
+      SERVICE_NAME: ai-assistant-service
+      DATABASE_URL: postgresql+psycopg://ai:${POSTGRES_PASSWORD:-local-dev-only}@ai-db:5432/ai_audit
+      QDRANT_URL: http://qdrant:6333
+      DOCUMENT_SERVICE_URL: http://document-service:8000
+      ACCOUNT_SERVICE_URL: http://account-service:8000
+      TRANSACTION_SERVICE_URL: http://transaction-service:8000
+    depends_on:
+      ai-db: {condition: service_healthy}
+      qdrant: {condition: service_healthy}
+      document-service: {condition: service_healthy}
+      account-service: {condition: service_healthy}
+      transaction-service: {condition: service_healthy}
+
+  api-gateway:
+    build: ./services/api-gateway
+    restart: unless-stopped
+    <<: *svc-health
+    ports: ["8080:8000"]
+    environment:
+      <<: *common-env
+      SERVICE_NAME: api-gateway
+      GATEWAY_RATE_LIMIT_PER_MINUTE: ${GATEWAY_RATE_LIMIT_PER_MINUTE:-120}
+    depends_on:
+      auth-service: {condition: service_healthy}
+      customer-service: {condition: service_healthy}
+      account-service: {condition: service_healthy}
+      transaction-service: {condition: service_healthy}
+      notification-service: {condition: service_healthy}
+      document-service: {condition: service_healthy}
+      ai-assistant-service: {condition: service_healthy}
+
+  # ------------------------------------------------------------------ frontend
+  web-ui:
+    build: ./services/web-ui
+    restart: unless-stopped
+    ports: ["3000:80"]   # customer + admin website; calls the api-gateway via /api
+    depends_on:
+      api-gateway: {condition: service_healthy}
+
+volumes:
+  rabbitmq-data:
+  qdrant-data:
+  auth-db:
+  customer-db:
+  account-db:
+  transaction-db:
+  notification-db:
+  ai-db:

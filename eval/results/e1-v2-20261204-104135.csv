@@ -1,0 +1,21 @@
+id,expected,outcome,correct,format_valid,cited,source_hit,retrieval_hit,top_score,prompt_tokens,completion_tokens,embedding_tokens,latency_ms,answer
+Q01,ANSWER,ANSWERED,True,True,True,True,True,0.4916,968,154,10,2763.7,"For a regular Brightwater Bank savings account, the required Monthly Average Balance (MAB) depends on the branch location:
+- Metro and Urban branches: INR 10,000
+- Semi-urban branches: INR 5,000
+- Rural branches: INR 2,500
+
+For a Premium Savings Account, the required MAB is INR 25,000 at all locatio"
+Q02,ANSWER,ANSWERED,True,True,True,True,True,0.4624,913,115,9,2299.9,"For an overseas card transaction, Brightwater Bank charges a foreign currency mark-up of 3.5% of the transaction value. In addition, GST at 18% is applied on the mark-up amount (not on the full transaction value). This applies to all purchases made in a foreign currency or with an overseas merchant,"
+Q03,ANSWER,ANSWERED,True,True,True,True,True,0.5843,789,98,12,2295.0,"You must raise a dispute within 30 days from the date of the card transaction. Disputes raised after 30 days may still be looked at, but only at Brightwater Bank’s discretion, meaning the bank can decide whether or not to accept them."
+Q04,ANSWER,ANSWERED,False,True,True,True,True,0.578,1069,260,14,3683.8,"Brightwater’s personal loan eligibility depends on several factors:
+
+• Age: 21–60 years if salaried; 25–65 years if self‑employed (age at loan end).
+• Income: Salaried – minimum net monthly income INR 25,000 (INR 30,000 in metro cities). Self‑employed – minimum annual income INR 4 lakh as per latest"
+Q05,ANSWER,ANSWERED,True,True,True,True,True,0.4777,973,130,15,2542.9,"On a savings account balance of ₹5 lakh, you earn interest at 3.50% per annum. Brightwater Bank pays 3.00% per year on balances up to ₹1 lakh, and 3.50% per year on balances above ₹1 lakh and up to ₹10 lakh. Interest is calculated on the daily closing balance and credited quarterly (end of March, Ju"
+Q06,ANSWER,ANSWERED,True,True,True,True,True,0.4276,918,72,14,1856.3,"If your cheque is returned unpaid due to insufficient funds, Brightwater Bank charges a fee of INR 500 for each such instance."
+Q07,ANSWER,NOT_FOUND,False,True,False,False,False,0.5401,513,118,15,2202.0,I could not find this in the bank's documents. Please contact customer service or visit a branch for help with this question.
+Q08,ANSWER,ANSWERED,True,True,True,True,True,0.4665,794,144,17,2456.5,"If an ATM does not dispense cash but your account is still debited, Brightwater Bank will automatically reverse (refund) the debited amount within 5 working days from the transaction date (T+5). If this reversal is delayed beyond 5 working days, the bank will pay you compensation of INR 100 for each"
+Q09,ANSWER,NOT_FOUND,False,,False,False,False,0.3914,0,0,14,449.2,I could not find this in the bank's documents. Please contact customer service or visit a branch for help with this question.
+Q10,ANSWER,NOT_FOUND,False,,False,False,False,0.3321,0,0,10,459.6,I could not find this in the bank's documents. Please contact customer service or visit a branch for help with this question.
+Q11,NOT_FOUND,NOT_FOUND,True,,False,,,0.3598,0,0,9,637.8,I could not find this in the bank's documents. Please contact customer service or visit a branch for help with this question.
+Q12,NOT_FOUND,NOT_FOUND,True,,False,,,0.3125,0,0,10,468.2,I could not find this in the bank's documents. Please contact customer service or visit a branch for help with this question.

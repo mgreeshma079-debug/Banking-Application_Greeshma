@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brightwater Bank - Demo Console</title>
+<style>
+  :root { --bg:#f5f7fa; --card:#fff; --ink:#1d2733; --muted:#5b6b7c; --brand:#0b5cad; --ok:#1e7d3a; --bad:#b3261e; --line:#dde3ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--brand); color:#fff; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; }
+  header h1 { font-size:17px; margin:0; font-weight:600; }
+  main { display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:16px; padding:16px; max-width:1400px; margin:auto; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  label { display:block; font-size:12px; color:var(--muted); margin-top:6px; }
+  input, select, textarea { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  textarea { min-height:70px; resize:vertical; }
+  button { margin-top:8px; margin-right:6px; padding:7px 12px; border:0; border-radius:6px; background:var(--brand); color:#fff; font:inherit; cursor:pointer; }
+  button.secondary { background:#e8eef5; color:var(--ink); }
+  pre { background:#0f1720; color:#d7e3f0; padding:10px; border-radius:6px; max-height:360px; overflow:auto; font-size:12px; white-space:pre-wrap; word-break:break-word; }
+  .row { display:flex; gap:8px; } .row > * { flex:1; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; background:#e8eef5; }
+  .answer { background:#f0f6ff; border-left:3px solid var(--brand); padding:8px 10px; border-radius:4px; white-space:pre-wrap; }
+  .wide { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<header><h1>Brightwater Bank - Microservices + GenAI Demo Console</h1><span id="who" class="pill">not logged in</span></header>
+<main>
+  <section>
+    <h2>1. Register / Login</h2>
+    <div class="row"><div><label>Username</label><input id="u" value="alice"></div><div><label>Password</label><input id="p" type="password" value="Passw0rd!23"></div></div>
+    <label>Email (register only)</label><input id="e" value="alice@example.com">
+    <button onclick="register()">Register</button><button onclick="login()">Login</button><button class="secondary" onclick="health()">System health</button>
+  </section>
+  <section>
+    <h2>2. Profile and Accounts</h2>
+    <div class="row"><div><label>Full name</label><input id="fn" value="Alice Kumar"></div><div><label>Phone</label><input id="ph" value="9876543210"></div></div>
+    <button onclick="createProfile()">Create profile</button>
+    <label>Account type</label><select id="atype"><option>SAVINGS</option><option>CURRENT</option></select>
+    <button onclick="openAccount()">Open account</button><button class="secondary" onclick="call('GET','/accounts')">My accounts</button>
+    <button class="secondary" onclick="call('GET','/notifications')">My notifications</button>
+  </section>
+  <section>
+    <h2>3. Money movement</h2>
+    <div class="row"><div><label>Account</label><input id="acc" placeholder="SB0000000000"></div><div><label>Amount</label><input id="amt" value="1000"></div></div>
+    <button onclick="money('deposit')">Deposit</button><button onclick="money('withdraw')">Withdraw</button>
+    <label>Transfer to account</label><input id="dst" placeholder="SB0000000000">
+    <label>Request ID (idempotency key)</label><input id="rid">
+    <button onclick="transfer()">Transfer</button><button class="secondary" onclick="newRid()">New request ID</button>
+    <button class="secondary" onclick="call('GET','/accounts/'+v('acc')+'/statement')">Statement</button>
+  </section>
+  <section class="wide">
+    <h2>4. AI Assistant</h2>
+    <textarea id="q">What is the minimum balance for a savings account?</textarea>
+    <button onclick="ask()">Ask (/ai/chat)</button><button onclick="explain()">Explain my last 3 transactions</button>
+    <span class="pill">Admin:</span>
+    <button class="secondary" onclick="call('POST','/ai/ingest',{})">Run ingestion</button>
+    <button class="secondary" onclick="call('GET','/ai/collection/stats')">Vector DB stats</button>
+    <button class="secondary" onclick="call('GET','/documents')">Blob documents</button>
+    <button class="secondary" onclick="call('GET','/ai/audit?limit=5')">Audit log</button>
+    <button class="secondary" onclick="call('GET','/ai/usage')">Token usage / cost</button>
+    <label>Upload policy document (ADMIN)</label><input type="file" id="file"><button class="secondary" onclick="upload()">Upload to Blob</button>
+    <div id="answer" class="answer" style="margin-top:10px; display:none"></div>
+  </section>
+  <section class="wide"><h2>Response</h2><pre id="out">-</pre></section>
+</main>
+<script>
+let token = sessionStorage.getItem('token') || '';
+const v = id => document.getElementById(id).value.trim();
+const show = (status, body) => { document.getElementById('out').textContent = `HTTP ${status}\n` + JSON.stringify(body, null, 2); };
+function newRid() { document.getElementById('rid').value = 'tr-' + crypto.randomUUID(); }
+newRid();
+async function call(method, path, body) {
+  const headers = {'Content-Type': 'application/json'};
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  const r = await fetch(path, {method, headers, body: body ? JSON.stringify(body) : undefined});
+  let data; try { data = await r.json(); } catch { data = await r.text(); }
+  show(r.status, data); return {status: r.status, data};
+}
+async function register() { await call('POST', '/auth/register', {username: v('u'), email: v('e'), password: document.getElementById('p').value}); }
+async function login() {
+  const r = await call('POST', '/auth/login', {username: v('u'), password: document.getElementById('p').value});
+  if (r.status === 200) { token = r.data.access_token; sessionStorage.setItem('token', token);
+    document.getElementById('who').textContent = v('u') + ' (' + r.data.role + ')'; }
+}
+async function health() { await call('GET', '/health'); }
+async function createProfile() { await call('POST', '/customers', {full_name: v('fn'), email: v('e'), phone: v('ph')}); }
+async function openAccount() {
+  const r = await call('POST', '/accounts', {account_type: v('atype')});
+  if (r.status === 201) document.getElementById('acc').value = r.data.account_number;
+}
+async function money(kind) { await call('POST', '/transactions/' + kind, {account_number: v('acc'), amount: v('amt')}); }
+async function transfer() { await call('POST', '/transactions/transfer', {request_id: v('rid'), source_account: v('acc'), destination_account: v('dst'), amount: v('amt')}); }
+function renderAnswer(d) {
+  const el = document.getElementById('answer');
+  if (!d || !d.answer) { el.style.display = 'none'; return; }
+  const src = (d.sources || []).map(s => `${s.document} p.${s.page}`).join('; ');
+  el.style.display = 'block';
+  el.textContent = d.answer + (src ? `\n\nSources: ${src}` : '') + `\n\nGuardrail: ${d.guardrails.outcome}` +
+    (d.guardrails.pii_masked.length ? ` | PII masked: ${d.guardrails.pii_masked.join(', ')}` : '') +
+    ` | Tokens: ${d.usage.total_tokens} (+${d.usage.embedding_tokens} embedding)\n${d.disclaimer}`;
+}
+async function ask() { const r = await call('POST', '/ai/chat', {question: v('q')}); renderAnswer(r.data); }
+async function explain() { const r = await call('POST', '/ai/explain-transactions', {count: 3}); renderAnswer(r.data); }
+async function upload() {
+  const f = document.getElementById('file').files[0]; if (!f) return;
+  const fd = new FormData(); fd.append('file', f);
+  const r = await fetch('/documents', {method: 'POST', headers: {'Authorization': 'Bearer ' + token}, body: fd});
+  show(r.status, await r.json());
+}
+</script>
+</body>
+</html>

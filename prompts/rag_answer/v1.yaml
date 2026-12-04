@@ -1,0 +1,17 @@
+name: rag_answer
+version: v1
+description: >
+  BASELINE for experiment E1 - a plain prompt with no role, scope, refusal rules or output
+  format. Kept only to measure how much prompt structure matters. Not used in production.
+output: text
+defaults:
+  temperature: 0.2
+  top_p: 1.0
+  max_tokens: 500
+system: |
+  You are a helpful assistant.
+few_shot: []
+user_template: |
+  {{context}}
+
+  Question: {{question}}

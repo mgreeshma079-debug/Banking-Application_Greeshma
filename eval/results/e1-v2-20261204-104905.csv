@@ -1,0 +1,21 @@
+id,expected,outcome,correct,format_valid,cited,source_hit,retrieval_hit,top_score,prompt_tokens,completion_tokens,embedding_tokens,latency_ms,answer
+Q01,ANSWER,ANSWERED,True,True,True,True,True,0.4916,1120,153,10,2732.7,"For a regular Savings Account at Brightwater Bank, the required Monthly Average Balance (MAB) depends on the branch location:
+- Metro and Urban branches: INR 10,000
+- Semi-urban branches: INR 5,000
+- Rural branches: INR 2,500
+
+For a Premium Savings Account, the required MAB is INR 25,000 at all loca"
+Q02,ANSWER,ANSWERED,True,True,True,True,True,0.4624,1496,118,9,2452.2,"For an overseas card transaction, Brightwater Bank charges a foreign currency mark‑up of 3.5% of the transaction value. In addition, GST at 18% is applied on the mark‑up amount (not on the full transaction value). These charges apply to all purchases made in a foreign currency or with an overseas me"
+Q03,ANSWER,ANSWERED,True,True,True,True,True,0.5843,941,87,12,2562.0,"You must raise a dispute within 30 days from the transaction date. Disputes made after 30 days may still be looked at, but only if the bank chooses to accept them at its discretion."
+Q04,ANSWER,ANSWERED,False,True,True,True,True,0.578,2182,269,14,3553.5,"Brightwater’s personal loan eligibility depends on your profile:
+
+• Age: Salaried – 21 to 60 years; Self‑employed – 25 to 65 years (at loan maturity).
+• Income: Salaried – minimum net monthly income INR 25,000 (INR 30,000 if you live in a metro city). Self‑employed – minimum annual income INR 4 lakh"
+Q05,ANSWER,ANSWERED,True,True,True,True,True,0.4777,2294,131,15,2368.5,"For a savings account balance of INR 5 lakh, the applicable interest rate is 3.50% per annum. Brightwater Bank pays 3.00% on balances up to INR 1 lakh, and 3.50% on balances above INR 1 lakh and up to INR 10 lakh. Interest is calculated on the daily closing balance and credited quarterly (end of Mar"
+Q06,ANSWER,ANSWERED,True,True,True,True,True,0.4276,1738,76,14,1963.9,"If your cheque is returned unpaid because there are insufficient funds in your account, Brightwater Bank charges a fee of INR 500 for each such instance."
+Q07,ANSWER,ANSWERED,True,True,True,True,True,0.5401,1626,88,15,34442.0,"Brightwater Bank keeps your account and transaction records for 10 years after your customer relationship with the bank ends, such as when you close your account. This retention period is to comply with anti‑money‑laundering regulations."
+Q08,ANSWER,ANSWERED,True,True,True,True,True,0.4665,1741,148,17,15916.8,"If an ATM fails to dispense cash but your account is still debited, Brightwater Bank will automatically reverse the transaction within 5 working days from the transaction date (T+5). If this reversal is delayed beyond 5 working days, the bank will pay you compensation of INR 100 for each day of dela"
+Q09,ANSWER,ANSWERED,True,True,True,True,True,0.3915,749,105,14,2483.8,"After you add a new beneficiary, there is a mandatory 4‑hour cooling period before you can make the first transfer to that beneficiary. Also, for the first 24 hours after adding them, the total amount you can transfer to that new beneficiary is limited to INR 50,000."
+Q10,ANSWER,ANSWERED,True,True,True,True,True,0.3321,967,92,10,2715.0,"For a Brightwater Bank unsecured personal loan, the foreclosure charge is 4% of the principal outstanding at the time you close the loan. Foreclosure means fully prepaying and closing the loan before the scheduled end of the tenure."
+Q11,NOT_FOUND,NOT_FOUND,True,True,False,,,0.3597,2026,96,9,2787.0,I could not find this in the bank's documents. Please contact customer service or visit a branch for help with this question.
+Q12,NOT_FOUND,NOT_FOUND,True,True,False,,,0.3125,967,113,10,2606.3,I could not find this in the bank's documents. Please contact customer service or visit a branch for help with this question.

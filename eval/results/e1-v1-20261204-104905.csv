@@ -1,0 +1,50 @@
+id,expected,outcome,correct,format_valid,cited,source_hit,retrieval_hit,top_score,prompt_tokens,completion_tokens,embedding_tokens,latency_ms,answer
+Q01,ANSWER,ANSWERED_UNSTRUCTURED,True,False,False,False,True,0.4916,792,90,10,4249.5,"The minimum Monthly Average Balance (MAB) for a regular savings account depends on the branch location:
+
+- **Metro and Urban branches:** INR 10,000  
+- **Semi-urban branches:** INR 5,000  
+- **Rural branches:** INR 2,500  
+
+For **Premium Savings Accounts**, the required MAB is **INR 25,000** at all "
+Q02,ANSWER,ANSWERED_UNSTRUCTURED,True,False,False,False,True,0.4624,1168,100,9,2727.8,"For an overseas card transaction (any purchase in foreign currency or with an overseas merchant, including online):
+
+- **Foreign currency mark‑up:** 3.5% of the transaction value  
+- **GST:** 18% **on the mark‑up amount** (not on the full transaction)
+
+So the total extra charge is:  
+**3.5% mark‑up "
+Q03,ANSWER,ANSWERED_UNSTRUCTURED,True,False,False,False,True,0.5843,613,48,12,1724.9,"You need to raise a dispute within **30 days from the transaction date**.  
+
+Disputes after 30 days may still be accepted, but **only at the bank’s discretion**."
+Q04,ANSWER,ANSWERED_UNSTRUCTURED,False,False,False,False,True,0.578,1854,500,14,7436.2,"Based on Brightwater Bank’s **Personal Loan - Eligibility Policy** (S2), here’s how you can check if you’re eligible and what documents you’ll need.
+
+---
+
+## 1. Eligibility Criteria
+
+Eligibility depends on whether you are **salaried** or **self‑employed**.
+
+### A. If you are a salaried applicant
+
+Yo"
+Q05,ANSWER,ANSWERED_UNSTRUCTURED,True,False,False,False,True,0.4777,1966,72,15,2213.7,"For a savings balance of INR 5 lakh, you earn interest at **3.50% per annum**.  
+
+This falls in the slab: **“balances above INR 1 lakh and up to INR 10 lakh – 3.50%”** (see Savings Account Terms, Section 3)."
+Q06,ANSWER,ANSWERED_UNSTRUCTURED,True,False,False,False,True,0.4276,1410,42,14,1993.8,"If your cheque is returned unpaid due to insufficient funds, the fee is **INR 500 per instance** (GST extra, as charges are exclusive of GST)."
+Q07,ANSWER,ANSWERED_UNSTRUCTURED,True,False,False,False,True,0.5401,1298,66,15,1820.0,"Brightwater Bank keeps your account and transaction records for **10 years after the end of the customer relationship** (i.e., after your account is closed).  
+
+Source: Privacy Policy, Section 3 – *Retention, Security and Your Rights* (S2, p.3)."
+Q08,ANSWER,ANSWERED_UNSTRUCTURED,True,False,False,False,True,0.4665,1413,121,17,2444.0,"If an ATM doesn’t dispense cash but your account is debited:
+
+- Brightwater Bank will **automatically reverse the amount within 5 working days** of the transaction (T+5).  
+- If the reversal takes **longer than 5 working days**, the bank must pay you **compensation of INR 100 per day of delay**.
+
+If"
+Q09,ANSWER,ANSWERED_UNSTRUCTURED,False,False,False,False,True,0.3914,421,29,14,1602.8,You must wait **4 hours** before you can send the first transfer to a newly added beneficiary.
+Q10,ANSWER,ANSWERED_UNSTRUCTURED,True,False,False,False,True,0.3321,639,34,10,1686.8,The foreclosure charge on a Brightwater Bank personal loan is **4% of the principal outstanding** at the time of foreclosure.
+Q11,NOT_FOUND,ANSWERED_UNSTRUCTURED,False,False,False,,,0.3598,1698,144,9,3658.0,"The documents you’ve shared (fees and charges, savings account terms, privacy policy) don’t contain any information about Brightwater Bank’s share price, and I don’t have live access to market data.
+
+Also, Brightwater Bank in these documents appears to be a fictional institution used for training, s"
+Q12,NOT_FOUND,ANSWERED_UNSTRUCTURED,False,False,False,,,0.3124,639,102,10,2330.9,"The document you provided only covers **unsecured Personal Loans**, not home loans. It specifies a personal loan interest rate of **10.75% to 18.00% per annum (fixed)**.
+
+It does **not** mention any **home loan** interest rate, so I can’t give a home loan rate for Brightwater Bank based on this docu"

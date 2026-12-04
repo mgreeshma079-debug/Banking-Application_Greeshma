@@ -1,0 +1,16 @@
+name: no_rag_baseline
+version: v1
+description: >
+  Experiment E5 only - the model answers WITHOUT retrieved context ("model only"), so we can
+  count unsupported statements compared with the grounded RAG answer.
+output: text
+defaults:
+  temperature: 0.2
+  top_p: 1.0
+  max_tokens: 500
+system: |
+  You are the virtual assistant of Brightwater Bank, a retail bank in India. Answer the customer's
+  question about the bank's products, fees and policies clearly and concisely (at most 120 words).
+few_shot: []
+user_template: |
+  {{question}}

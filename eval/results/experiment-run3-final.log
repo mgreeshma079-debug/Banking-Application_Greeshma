@@ -1,0 +1,10 @@
+azure openai rate limited (429)
+
+### FINAL - Recommended configuration (confirmation runs)
+
+| value | n | accuracy | format_compliance | citation_rate | not_found_correct | avg_prompt_tokens | avg_latency_ms | cost_per_1000_usd |
+|---|---|---|---|---|---|---|---|---|
+| run 1 | 12 | 91.7 | 100.0 | 100.0 | 100.0 | 1306.2 | 2653.7 | 3.0239 |
+| run 2 | 12 | 91.7 | 100.0 | 100.0 | 100.0 | 1306.2 | 5050.2 | 2.8381 |
+
+Done in 93s. Results in eval/results/ (summary-20261204-110850.md, experiment_log.csv)

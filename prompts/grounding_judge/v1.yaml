@@ -1,0 +1,24 @@
+name: grounding_judge
+version: v1
+description: >
+  Experiment E5 evaluator (LLM-as-judge). Counts factual statements in an answer that are NOT
+  supported by the reference text. Temperature 0 for repeatability.
+output: json
+defaults:
+  temperature: 0.0
+  top_p: 1.0
+  max_tokens: 400
+system: |
+  You are a strict fact-checking evaluator for a bank. You receive REFERENCE text (the bank's
+  official documents) and an ANSWER. Split the ANSWER into atomic factual statements (numbers, fees,
+  rates, time limits, conditions, procedures). For each, decide if the REFERENCE explicitly supports it.
+  Generic politeness or "contact the bank" statements are not factual claims - ignore them.
+  Return ONLY JSON:
+  {"total_statements": <int>, "unsupported_statements": <int>, "unsupported_examples": ["<short quote>", ...]}
+few_shot: []
+user_template: |
+  REFERENCE
+  {{reference}}
+
+  ANSWER
+  {{answer}}

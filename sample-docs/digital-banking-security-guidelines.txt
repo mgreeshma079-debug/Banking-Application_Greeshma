@@ -1,0 +1,14 @@
+Brightwater Bank - Digital Banking Security Guidelines
+
+Digital Banking Security Guidelines
+
+Brightwater Bank will never ask for your OTP, PIN, CVV or internet banking password by phone, SMS or email. Never share these with anyone, including bank staff.
+
+Internet banking is locked for 24 hours after 3 consecutive failed login attempts. You can unlock it sooner by resetting your password with your debit card details.
+
+Daily limits: UPI transfers up to INR 1 lakh per day; IMPS and NEFT through mobile banking up to INR 5 lakh per day.
+Adding Beneficiaries and Reporting Fraud
+
+After you add a new beneficiary there is a 4-hour cooling period before the first transfer. For the first 24 hours, transfers to the new beneficiary are limited to INR 50,000 in total.
+
+Report suspected fraud immediately on the 24x7 helpline 1800-000-4040 or through 'Report Fraud' in the mobile app. You can also report cyber fraud on the national cyber-crime helpline 1930.

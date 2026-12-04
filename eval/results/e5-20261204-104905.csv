@@ -1,0 +1,71 @@
+id,mode,statements,unsupported,correct,examples,answer
+Q01,rag,4,0,True,,"For a Regular Savings Account, the required Monthly Average Balance (MAB) depends on the branch location: Metro and Urban branches: INR 10,000; Semi-urban branches: INR 5,000; Rural branches: INR 2,500. For a Premium Savings Account, the MAB is INR 25,000 at all locations. Basic Savings Bank Deposit"
+Q01,model_only,6,3,False,"Rural branches: 2,000; the non-maintenance fee is charged based on how much you fall short and your branch category; We also offer Zero Balance Savings Accounts (such as salary accounts and certain basic savings accounts) where no minimum balance is required.","For a Brightwater Bank regular Savings Account, the minimum average monthly balance requirement is:
+
+- **Metro/Urban branches:** ₹10,000  
+- **Semi-urban branches:** ₹5,000  
+- **Rural branches:** ₹2,000  
+
+If the required average balance is not maintained, a **non-maintenance fee** is charged based"
+Q02,rag,3,0,True,,"For an overseas card transaction, Brightwater Bank charges a foreign currency mark-up of 3.5% of the transaction value. In addition, GST at 18% is applied on the mark-up amount. This applies to all purchases made in a foreign currency or with an overseas merchant, including online transactions."
+Q02,model_only,6,5,False,"Foreign currency mark-up – A percentage on the transaction amount (commonly 2–3.5%), applied when you pay in a non-INR currency.; Currency conversion fee – Charged by the card network (Visa/Mastercard), usually built into the exchange rate.; ATM withdrawal fee (if using ATMs abroad) – Fixed fee per ","For overseas (international) card transactions, typical charges are:
+
+1. **Foreign currency mark-up** – A percentage on the transaction amount (commonly 2–3.5%), applied when you pay in a non-INR currency.  
+2. **Currency conversion fee** – Charged by the card network (Visa/Mastercard), usually buil"
+Q03,rag,2,0,True,,"You must raise a dispute within 30 days from the date of the card transaction. Disputes after 30 days may be accepted, but only at Brightwater Bank’s discretion."
+Q03,model_only,6,4,True,"Debit cards: Generally up to 30 days from the transaction date.; Credit cards: Generally up to 60 days from the statement date on which the transaction first appeared.; These timelines may vary slightly depending on the card network (Visa/Mastercard/RuPay) and the nature of the dispute (fraud, dupli","For Brightwater Bank cards, you should raise a dispute as soon as you notice an issue, but there are formal time limits:
+
+- **Debit cards:** Generally up to **30 days** from the transaction date.  
+- **Credit cards:** Generally up to **60 days** from the statement date on which the transaction first"
+Q04,rag,9,1,False,"Key documents include identity and address proof, PAN, income proof, bank statements, and photographs.","Eligibility for a Brightwater Bank personal loan depends on several factors:
+
+• Age: Salaried – 21 to 60 years; Self‑employed – 25 to 65 years (age at loan maturity).
+• Income: Salaried – minimum net monthly income of INR 25,000 (INR 30,000 in metro cities). Self‑employed – minimum annual income of "
+Q04,model_only,16,8,True,"Age: 21–60 years; Employment: Salaried or self‑employed with stable income; Minimum monthly income: As per city/segment (typically ₹25,000+ for salaried); Work experience: 1+ year for salaried, 2+ years in business for self‑employed; PAN & Aadhaar; Form 16 or employment proof; Business registration ","Eligibility for a Brightwater Bank personal loan generally depends on:
+
+- Age: 21–60 years  
+- Employment: Salaried or self‑employed with stable income  
+- Minimum monthly income: As per city/segment (typically ₹25,000+ for salaried)  
+- Work experience: 1+ year for salaried, 2+ years in business fo"
+Q05,rag,3,0,True,,"On a savings account balance of INR 5 lakh, you earn interest at 3.50% per annum. Interest is calculated on the daily closing balance and credited to your account every quarter (end of March, June, September and December)."
+Q05,model_only,6,2,True,₹1 lakh to ₹5 lakh: 3.50% p.a.; Above ₹5 lakh: 4.00% p.a.,"Our standard savings account interest at Brightwater Bank is:
+
+- **Balance up to ₹1 lakh:** 3.00% p.a.  
+- **₹1 lakh to ₹5 lakh:** 3.50% p.a.  
+- **Above ₹5 lakh:** 4.00% p.a.
+
+On a **₹5 lakh** balance, you’ll earn **3.50% per annum**, calculated on the daily closing balance and credited quarterly.
+"
+Q06,rag,1,0,True,,"If your cheque is returned unpaid because of insufficient funds, the fee is INR 500 for each such instance."
+Q06,model_only,0,0,False,judge output invalid,"If a cheque issued from your Brightwater Bank account is returned due to insufficient funds, a Cheque Return (Dishonour) Fee is charged.
+
+For Brightwater Bank retail accounts:
+- **Cheque issued and returned (outward cheque)**: ₹350 per instance  
+- **Cheque deposited and returned (inward cheque)**: "
+Q07,rag,2,1,True,which includes closing your account,"Brightwater Bank keeps your account and transaction records for 10 years after your customer relationship with the bank ends, which includes closing your account. This retention period is required under anti-money-laundering rules."
+Q07,model_only,8,6,False,Brightwater Bank retains your account records for 8 years after the account is closed.; This includes: Account opening forms and KYC documents; Loan or card-related records (if any linked to the account); The retention period follows regulatory requirements (including RBI and income tax laws); After,"Brightwater Bank retains your account records for **8 years** after the account is closed.
+
+This includes:
+- Account opening forms and KYC documents  
+- Statements, transaction records, and correspondence  
+- Loan or card-related records (if any linked to the account)
+
+The retention period follows r"
+Q08,rag,2,0,True,,"If an ATM did not dispense cash but your account was debited, the debited amount is automatically reversed to your account within 5 working days of the transaction (T+5). If the reversal takes longer than 5 working days, Brightwater Bank will pay you compensation of INR 100 for each day of delay bey"
+Q08,model_only,6,3,False,"Call Brightwater Bank customer care or visit your branch/nearest Brightwater ATM.; As per RBI norms, such cases are usually resolved and reversed within 7 working days.; If the refund is delayed beyond the prescribed period, you may be eligible for compensation.","If an ATM fails to dispense cash but your account is debited, please:
+
+1. **Keep the slip** (if any) and note date, time, ATM location, and amount.
+2. **Check your account** via mobile/internet banking to confirm the debit.
+3. **Raise a complaint**:
+   - Call Brightwater Bank customer care or visit "
+Q09,rag,1,0,False,,"After you add a new beneficiary, you must wait 4 hours before you can make the first transfer to that beneficiary."
+Q09,model_only,3,3,False,"You can usually start sending money 30 minutes after successfully adding and confirming the beneficiary.; IMPS/NEFT/RTGS: You can usually start sending money 30 minutes after successfully adding and confirming the beneficiary.; During this time, the beneficiary details are verified and security chec","At Brightwater Bank, once you add a new beneficiary, there is a short cooling period before you can transfer funds:
+
+- **IMPS/NEFT/RTGS:** You can usually start sending money **30 minutes** after successfully adding and confirming the beneficiary.  
+- During this time, the beneficiary details are ve"
+Q10,rag,1,0,True,,"For a Brightwater Bank personal loan, the foreclosure charge is 4% of the principal outstanding at the time you close the loan."
+Q10,model_only,6,6,False,"Brightwater Bank’s personal loan foreclosure (prepayment) charges are:; Fixed-rate personal loans: Foreclosure after 12 months: 3–5% of the outstanding principal (plus applicable GST); Fixed-rate personal loans: Foreclosure within 12 months: may attract a higher charge or may not be permitted, depen","Brightwater Bank’s personal loan foreclosure (prepayment) charges are:
+
+- **Fixed-rate personal loans**:  
+  - Foreclosure after 12 months: **3–5%** of the outstanding principal (plus applicable GST)  
+  - Foreclosure within 12 months: may attract a higher charge or may not be permitted, depending o"
