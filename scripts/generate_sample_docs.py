@@ -4,7 +4,7 @@
 Run in a throwaway container so nothing needs installing locally:
   docker run --rm -v "$PWD":/work -w /work python:3.12-slim \
     sh -c "pip install -q fpdf2==2.8.1 python-docx==1.1.2 && python scripts/generate_sample_docs.py"
-All content is fictional and written for this assessment.
+All content is fictional and written for this demo.
 """
 from __future__ import annotations
 

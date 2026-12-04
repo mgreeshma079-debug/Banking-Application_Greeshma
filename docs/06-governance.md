@@ -40,7 +40,7 @@
 
 | Control | Why not (prototype) | Production plan |
 |---|---|---|
-| ML-based injection and PII detection (Azure AI Content Safety Prompt Shields, Presidio) | The assessment needs explainable, testable rules. Extra Azure services add cost and setup | Add Prompt Shields and Presidio alongside the regex rules |
+| ML-based injection and PII detection (Azure AI Content Safety Prompt Shields, Presidio) | The prototype needs explainable, testable rules. Extra Azure services add cost and setup | Add Prompt Shields and Presidio alongside the regex rules |
 | Scanning ingested documents for embedded instructions | Documents are uploaded by ADMIN only (trusted source). Context is wrapped in `<source>` tags and the prompt says to treat it as data | Run the injection detector on chunks at ingestion and quarantine matches |
 | Distributed rate limiting and token-cache | Single replica, in-memory | Redis |
 | Service-to-service mTLS / internal API keys | Internal Docker network; services not published; JWT re-verified in each service | mTLS via service mesh, or managed identity |

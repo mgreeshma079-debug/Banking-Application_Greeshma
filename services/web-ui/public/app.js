@@ -102,7 +102,7 @@ function renderAuth() {
           <li>Your data stays yours: personal details are masked</li>
         </ul>
       </div>
-      <p class="small">Fictional bank built for the EY AI Training capstone.</p>
+      <p class="small">Fictional bank built as a microservices + GenAI demo.</p>
     </section>
     <section class="auth-panel">
       <div class="auth-card">
@@ -154,7 +154,7 @@ function renderShell(route, inner) {
     <aside class="sidebar">
       <div class="logo"><span class="logo-mark">B</span> Brightwater</div>
       ${nav}${adminNav}
-      <div class="sidebar-foot">Microservices + Azure OpenAI<br>Capstone demo</div>
+      <div class="sidebar-foot">Microservices + Azure OpenAI<br>Demo</div>
     </aside>
     <div class="main">
       <header class="topbar">

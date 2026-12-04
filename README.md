@@ -1,8 +1,8 @@
 # Brightwater Bank: AI-Enabled Bank Application on Microservices
 
-EY AI Training, Assessment 2 capstone. This is a retail bank built as **8 microservices** (FastAPI). Each service has its own codebase, its own data store and its own container. It includes an **AI Assistant** that uses **Azure OpenAI** (chat and embeddings), **RAG** over policy documents stored in **Azure Blob Storage**, a local **Qdrant** vector database, function calling, guardrails and audit logging. Everything starts locally with **one Docker Compose command**.
+ This is a retail bank built as **8 microservices** (FastAPI). Each service has its own codebase, its own data store and its own container. It includes an **AI Assistant** that uses **Azure OpenAI** (chat and embeddings), **RAG** over policy documents stored in **Azure Blob Storage**, a local **Qdrant** vector database, function calling, guardrails and audit logging. Everything starts locally with **one Docker Compose command**.
 
-> "Brightwater Bank" and all its documents are fictional and were written for this assessment.
+> "Brightwater Bank" and all its documents are fictional and were written for this demo.
 
 | Area | Where |
 |---|---|
@@ -45,7 +45,7 @@ EY AI Training, Assessment 2 capstone. This is a retail bank built as **8 micros
 ## 3. Start the system (one command)
 
 ```bash
-git clone <repo-url> bank-genai-capstone && cd bank-genai-capstone
+git clone <repo-url> bank-genai && cd bank-genai
 cp .env.example .env          # then edit .env: Azure values + JWT_SECRET, ADMIN_PASSWORD, POSTGRES_PASSWORD, RABBITMQ_PASSWORD
 docker compose up -d --build  # starts 8 services + website + 6 Postgres + RabbitMQ + Qdrant
 docker compose ps             # all containers should show "healthy"
@@ -79,7 +79,7 @@ docker compose exec ai-assistant-service python -m pytest -q
 docker compose exec ai-assistant-service python -m app.experiments --exp all
 ```
 
-## 5. Demo script (assessment section 8)
+## 5. Demo script
 
 1. `docker compose up -d --build`, then open <http://localhost:3000> and go to Admin console, then System health (or <http://localhost:8080/health>) to show every service UP.
 2. Register two customers and log in as each. Create a profile and open an account for each (web console sections 1–2, or Postman).
